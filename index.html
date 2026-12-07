@@ -76,7 +76,7 @@ background:radial-gradient(60% 50% at 20% 20%,#bcd0ff 0,transparent 70%),radial-
 .steps{padding:72px max(24px,6vw) 64px;display:grid;gap:36px}
 .steps h2{font-size:clamp(38px,6vw,68px);max-width:12em}
 .st{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px}
-.st div{border-top:2px solid var(--ink);padding-top:16px}
+.st div{position:relative;padding-top:18px}.st div::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--ink);transform-origin:0 50%}
 .st b{font-size:46px;letter-spacing:-.04em;display:block;line-height:1}
 .st h3{font-size:22px;margin:12px 0 6px}.st p{color:var(--mut);font-size:18px}
 /* sites */
@@ -135,6 +135,16 @@ background:radial-gradient(60% 50% at 20% 20%,#bcd0ff 0,transparent 70%),radial-
 /* dépliant */
 .js .fold{opacity:0;transform:perspective(1100px) rotateX(-14deg) translateY(30px);transform-origin:50% 0;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
 .js .fold.in{opacity:1;transform:none}
+/* arrivée des étapes : trait, chiffre, titre, texte */
+@media (prefers-reduced-motion:no-preference){
+.js .st .fold{opacity:1;transform:none;transition:none}
+.js .st .fold::before{transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.js .st .fold>*{opacity:0;transform:translateY(26px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0s) + var(--e,0s))}
+.js .st .fold>b{--e:.12s;transform:translateY(20px) scale(.5);transform-origin:0 100%;transition-timing-function:ease,cubic-bezier(.3,1.5,.5,1)}
+.js .st .fold>h3{--e:.22s}.js .st .fold>p{--e:.3s}
+.js .st .fold.in::before,.js .st .fold.in>*{opacity:1;transform:none}
+}
+@media(max-width:640px){.st .fold{--d:0s!important}}
 @media (prefers-reduced-motion:reduce){.js .fold{opacity:1;transform:none;transition:none}}
 
 /* panier & compte */
@@ -194,10 +204,10 @@ dialog::backdrop{background:rgba(20,22,30,.38);-webkit-backdrop-filter:blur(5px)
 <div class="track" id="track" tabindex="0" aria-label="Produits"></div>
 <div class="ctl"><button class="arr glass" id="prev" aria-label="Précédent">‹</button><div class="glass" id="dots"></div><button class="arr glass" id="next" aria-label="Suivant">›</button></div></section>
 <section class="brandband fold"><div><i class="logo" role="img" aria-label="Logo VYNKONFC"></i></div><div><div class="wm big">VYNKONFC</div><p>Des plaques NFC qui amènent vos clients sur votre page d’avis Google, et des sites web pour votre commerce.</p></div></section>
-<section class="steps" id="etapes"><h2>Quelques secondes pour le client.</h2>
+<section class="steps" id="etapes"><h2 class="fold">Quelques secondes pour le client.</h2>
 <div class="st"><div class="fold" style="--d:0.00s"><b>1</b><h3>Il approche son téléphone</h3><p>À quelques centimètres de la plaque, au moment où il règle.</p></div>
-<div class="fold" style="--d:0.12s"><b>2</b><h3>Votre page d’avis s’ouvre</h3><p>Directement sur les étoiles de votre fiche Google. Sans application, sans compte.</p></div>
-<div class="fold" style="--d:0.24s"><b>3</b><h3>Il laisse son avis</h3><p>Une note, quelques mots, avant même d’avoir quitté les lieux. Pas de NFC ? Le QR code mène au même endroit.</p></div></div></section>
+<div class="fold" style="--d:0.22s"><b>2</b><h3>Votre page d’avis s’ouvre</h3><p>Directement sur les étoiles de votre fiche Google. Sans application, sans compte.</p></div>
+<div class="fold" style="--d:0.44s"><b>3</b><h3>Il laisse son avis</h3><p>Une note, quelques mots, avant même d’avoir quitté les lieux. Pas de NFC ? Le QR code mène au même endroit.</p></div></div></section>
 
 <section class="web fold" id="sites"><h2>Un site internet qui vous ressemble.</h2><p>Une vitrine sur mesure pour votre commerce, pensée pour le téléphone de vos clients.</p><div class="from">À partir de 49 € <s>79 €</s></div><div><button class="btn w" data-msg="Aperçu statique : la demande de devis est active sur le site en ligne.">Demander un devis</button><p class="note"></p></div></section>
 <footer class="foot"><div class="brand"><i class="logo tile" role="img" aria-label="Logo VYNKONFC"></i><span class="wm">VYNKONFC</span></div><h2>Un geste. Un avis.</h2><p>Prix TTC, TVA non applicable, art. 293 B du CGI. Livraison 4,90 €, offerte dès 79 € d’achat.</p></footer></main>
@@ -263,8 +273,9 @@ const home=document.getElementById("home"),pg=document.getElementById("prod");
 function route(){const h=location.hash.slice(1),p=P.find(x=>"produit-"+x.id==h);
 if(p){pg.innerHTML=page(p);runFilm();home.hidden=true;pg.hidden=false;scrollTo({top:0,behavior:"instant"});document.title=p.n+" · VYNKONFC"}
 else{if(fm){removeEventListener("scroll",fm);fm=null}pg.hidden=true;home.hidden=false;document.title="VYNKONFC · Un geste. Un avis.";const t=h&&document.getElementById(h);if(t)t.scrollIntoView();else scrollTo({top:0,behavior:"instant"});requestAnimationFrame(upd)}}
-const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -6% 0px"}):null;
-const fold=()=>document.querySelectorAll(".fold:not(.in)").forEach(el=>io?io.observe(el):el.classList.add("in"));
+const see=(t,m)=>"IntersectionObserver" in window?new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}}),{threshold:t,rootMargin:`0px 0px -${m}% 0px`}):null;
+const io=see(.12,6),ioSt=see(.3,8);
+const fold=()=>document.querySelectorAll(".fold:not(.in)").forEach(el=>io?(el.closest(".st")?ioSt:io).observe(el):el.classList.add("in"));
 /* panier + compte */
 const FB={apiKey:"AIzaSyBi-S_DPMwezBiXSPeLwBwHivi3CJiUAKg",authDomain:"vynko-nfc.firebaseapp.com",databaseURL:"https://vynko-nfc-default-rtdb.europe-west1.firebasedatabase.app",projectId:"vynko-nfc",storageBucket:"vynko-nfc.firebasestorage.app",messagingSenderId:"1046776819261",appId:"1:1046776819261:web:a4292e93e8a49f37418454"};
 const FREE=7900,SHIP=490,TVA=0,KEY="vk-cart",SDK="https://www.gstatic.com/firebasejs/10.14.1/";
