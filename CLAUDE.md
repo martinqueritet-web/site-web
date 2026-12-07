@@ -25,7 +25,8 @@ Tout le site tient dans `index.html` (HTML, CSS, JavaScript et images en base64)
 
 ## Valeurs répétées à garder synchronisées
 
-- **Livraison** (4,90 €, offerte dès 79 €) : constantes `SHIP` et `FREE` en centimes, et textes du pied de page, de `page()` et de `PRIX()`.
+- **Livraison** (4,90 €, offerte dès 79 €) : constantes `SHIP` et `FREE` en centimes, et textes du bandeau d'atouts `.plus`, des questions `#questions`, du pied de page, de `page()` et de `PRIX()`.
+- **Déroulé de commande** : section `#commande` et constante `PROC`.
 - **TVA** (non applicable, art. 293 B du CGI) : constante `TVA`, et textes du pied de page, de `page()`, de `PRIX()` et de `draw()`.
 - **Prix des sites web** (à partir de 49 €) : écrit directement dans la section `#sites`.
 
@@ -39,6 +40,8 @@ Tout le site tient dans `index.html` (HTML, CSS, JavaScript et images en base64)
 
 - Paiement en ligne non branché : une commande est enregistrée « en attente de paiement », et seulement si le client est connecté, alors que le texte du compte dit que la connexion est facultative.
 - Le bouton « Demander un devis » affiche seulement un message d'aperçu.
+- Le panier ne demande ni le lien d'avis Google ni l'adresse de livraison, pourtant nécessaires pour traiter une commande.
+- Aucun moyen de contact sur le site.
 - Mentions légales et CGV absentes.
 - Règles de sécurité Firebase absentes du dépôt et non vérifiées.
 - Site non hébergé. Une fois en ligne, ajouter son domaine aux domaines autorisés de Firebase Authentication.

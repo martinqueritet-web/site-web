@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>VYNKONFC · Un geste. Un avis.</title>
+<meta name="description" content="Plaques NFC qui ouvrent votre page d’avis Google d’un geste, et sites web pour commerçants. Lien programmé à la commande, livré prêt à poser.">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
@@ -13,12 +14,12 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 
 *{box-sizing:border-box;margin:0}
 html,body{touch-action:pan-x pan-y;overscroll-behavior-x:none}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(28px + env(safe-area-inset-top,0px))}
 body{background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid #3b82f6;outline-offset:3px}
 h1,h2,h3{letter-spacing:-.035em;line-height:1.04;font-weight:700}
-p{font-weight:500;text-wrap:pretty}
+h2{text-wrap:balance}p{font-weight:500;text-wrap:pretty}
 /* verre */
 .glass{position:relative;background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);
 border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.12),0 10px 34px rgba(20,30,60,.16)}
@@ -26,14 +27,14 @@ border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255
 
 @media (prefers-reduced-transparency:reduce){.glass{background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:none}}
 /* nav */
-nav{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:6px;padding:6px;border-radius:99px;width:max-content;max-width:calc(100% - 24px)}
+nav.glass{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:6px;padding:6px;border-radius:99px;width:max-content;max-width:calc(100% - 24px)}
 nav .nb{display:flex;align-items:center;gap:10px;padding:2px 12px 2px 2px;margin-right:4px}
 nav a{padding:8px 14px;border-radius:99px;font-size:15px;font-weight:500;transition:background .2s}
 nav a:hover{background:rgba(20,22,28,.08)}
 nav .go{background:var(--ink);color:var(--bg)}nav .go:hover{background:#0071e3;color:#fff}
 @media(max-width:640px){nav a.l{display:none}}
 /* hero */
-.hero{min-height:min(100svh,780px);display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px 40px;align-items:center;padding:110px max(24px,6vw) 50px;position:relative;overflow:hidden;color:var(--ink);
+.hero{min-height:min(100svh,660px);display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px 40px;align-items:center;padding:96px max(24px,6vw) 36px;position:relative;overflow:hidden;color:var(--ink);
 background:radial-gradient(60% 50% at 20% 20%,#bcd0ff 0,transparent 70%),radial-gradient(55% 55% at 85% 30%,#e3caff 0,transparent 70%),radial-gradient(60% 60% at 60% 95%,#b6f0e1 0,transparent 70%),#f4f5f8}
 .hero h1{font-size:clamp(46px,8vw,104px)}
 .hero p{max-width:28em;margin:20px 0 26px;font-size:clamp(18px,2.2vw,22px);color:var(--mut)}
@@ -43,7 +44,7 @@ background:radial-gradient(60% 50% at 20% 20%,#bcd0ff 0,transparent 70%),radial-
 .btn,.arr,.more,.back,nav a{position:relative;overflow:hidden}
 .rip{position:absolute;border-radius:50%;background:currentColor;opacity:.25;transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}@keyframes rp{to{transform:scale(1);opacity:0}}
 .btn.w{background:var(--ink);color:#fff}.btn.g{color:var(--ink)}
-.stage{position:relative;height:340px;display:flex;justify-content:center;align-items:flex-end}
+.stage{position:relative;height:290px;display:flex;justify-content:center;align-items:flex-end}@media(min-width:1000px){.stage{transform:scale(1.4)}}
 
 .phone{position:absolute;width:132px;height:250px;border-radius:30px;background:#0b0d14;border:5px solid #20232e;left:calc(50% + 20px);bottom:-10px;z-index:2;animation:tap 1.9s cubic-bezier(.2,.8,.2,1) .4s both;overflow:hidden}
 .phone i{position:absolute;inset:0;display:grid;place-content:center;gap:6px;justify-items:center;font-style:normal;background:linear-gradient(#fff,#e6ebff);color:#14161c;font-size:12px;font-weight:600;padding:10px}
@@ -52,8 +53,8 @@ background:radial-gradient(60% 50% at 20% 20%,#bcd0ff 0,transparent 70%),radial-
 @keyframes tap{from{transform:translate(150px,90px) rotate(14deg)}to{transform:translate(0,0) rotate(0)}}
 @keyframes ring{0%{transform:scale(.5);opacity:.9}100%{transform:scale(3.2);opacity:0}}
 /* carrousel */
-.show{padding:72px 0 56px}
-.show h2{font-size:clamp(38px,6vw,68px);padding:0 max(24px,6vw);max-width:14em}
+.show{padding:52px 0 40px}
+.show h2{font-size:clamp(34px,4.6vw,56px);padding:0 max(24px,6vw)}
 .track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px max(24px,6vw) 22px;scrollbar-width:none;overscroll-behavior-x:contain}
 .track::-webkit-scrollbar{display:none}
 .card{flex:0 0 min(84vw,560px);height:min(62svh,540px);scroll-snap-align:center;border-radius:34px;background:var(--panel);box-shadow:0 1px 0 var(--line) inset,0 20px 50px rgba(20,30,60,.08);display:flex;flex-direction:column;overflow:hidden}
@@ -73,17 +74,35 @@ background:radial-gradient(60% 50% at 20% 20%,#bcd0ff 0,transparent 70%),radial-
 .arr{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;font-size:20px;background:rgba(120,130,160,.22)}
 .arr{transition:transform .2s,background .2s}.arr:not(:disabled):hover{transform:scale(1.12);background:rgba(255,255,255,.85)}.arr:not(:disabled):active{transform:scale(.88)}.arr:disabled{opacity:.35;cursor:default}.dot:hover{background:var(--ink)}
 /* étapes */
-.steps{padding:72px max(24px,6vw) 64px;display:grid;gap:36px}
-.steps h2{font-size:clamp(38px,6vw,68px);max-width:12em}
-.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px}
+.steps{padding:52px max(24px,6vw) 48px;display:grid;gap:28px}
+.steps h2,.faq h2{font-size:clamp(34px,4.6vw,56px)}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px 36px}
 .st div{position:relative;padding-top:18px}.st div::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--ink);transform-origin:0 50%}
 .st b{font-size:46px;letter-spacing:-.04em;display:block;line-height:1}
 .st h3{font-size:22px;margin:12px 0 6px}.st p{color:var(--mut);font-size:18px}
 /* sites */
-.web{margin:0 max(12px,3vw);border-radius:40px;padding:60px max(24px,6vw);background:#fff;color:var(--ink);box-shadow:0 20px 50px rgba(20,30,60,.08);display:grid;gap:22px;justify-items:start}
-.web h2{font-size:clamp(38px,6vw,68px);max-width:11em}.web p:not(.note){max-width:32em;color:var(--mut);font-size:clamp(18px,1.7vw,20px)}
-.foot{padding:56px max(24px,6vw) 40px;display:grid;gap:14px;color:var(--mut);font-size:15px}
-.foot h2{color:var(--ink);font-size:clamp(34px,5vw,56px)}
+.web{margin:0 max(12px,3vw);border-radius:40px;padding:44px max(24px,5vw);background:#fff;color:var(--ink);box-shadow:0 20px 50px rgba(20,30,60,.08);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px 48px;align-items:center}
+.web>div:first-child{display:grid;gap:18px;justify-items:start}.web .inc{margin:0}
+.web h2{font-size:clamp(34px,4.6vw,56px)}.web p:not(.note){max-width:32em;color:var(--mut);font-size:clamp(18px,1.7vw,20px)}
+.mock{border-radius:20px;overflow:hidden;background:#f4f5f8;box-shadow:0 18px 40px rgba(20,30,60,.16);font-size:13px;font-weight:600}
+.mock>i{display:flex;gap:6px;padding:12px 14px;background:#e6e9f1}.mock>i::before{content:"";width:9px;height:9px;border-radius:50%;background:#b4bac8;box-shadow:15px 0 #b4bac8,30px 0 #b4bac8}
+.mock>div{padding:34px 24px;color:#fff;background:linear-gradient(120deg,#3355f2,#7a4be0)}.mock>div b{display:block;font-size:26px;letter-spacing:-.03em;line-height:1.1;margin-bottom:14px}.mock>div span{display:inline-block;padding:8px 16px;border-radius:99px;background:#fff;color:#14161c}
+.mock ul{list-style:none;padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mock li{padding:18px 6px;border-radius:14px;background:#fff;text-align:center}
+/* atouts */
+.plus{list-style:none;padding:20px max(24px,6vw);display:grid;grid-template-columns:repeat(4,1fr);gap:14px 28px;background:#fff;border-block:1px solid var(--line);font-size:15px;color:var(--mut)}.plus b{display:block;color:var(--ink);font-size:17px}
+@media(max-width:900px){.plus{grid-template-columns:1fr 1fr}}
+/* commande */
+.ord{scroll-margin-top:52px;padding:0 max(24px,6vw) 48px;display:grid;gap:22px}.ord h2{font-size:clamp(28px,3.4vw,42px)}
+.ord ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.ord li{padding:22px;border-radius:24px;background:var(--panel);box-shadow:0 10px 30px rgba(20,30,60,.06)}.ord h3{font-size:20px;margin-bottom:8px}.ord p{color:var(--mut);font-size:16px}
+/* questions */
+.faq{padding:52px max(24px,6vw) 44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px 48px;align-items:start}
+.faq .fold p{max-width:26em;margin:16px 0 22px;font-size:18px;color:var(--mut)}
+.faq details{border-bottom:1px solid rgba(20,22,28,.18)}.faq summary{display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-size:18px;font-weight:600;cursor:pointer;list-style:none}.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;line-height:1;color:#0071e3}.faq details[open] summary::after{content:"\2212"}.faq details p{padding:0 30px 18px 0;color:var(--mut)}
+.foot{padding:36px max(24px,6vw) 32px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px 40px;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+.foot .brand{margin-bottom:14px}.foot h3{color:var(--ink);font-size:16px;letter-spacing:0;margin-bottom:8px}.foot a{display:block;padding:5px 0}.foot a:hover{color:#0071e3}
+@media(max-width:700px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.phone{animation:none}.ring{display:none}html{scroll-behavior:auto}.dot{transition:none}}
 
 /* produits */
@@ -113,7 +132,7 @@ background:radial-gradient(60% 50% at 20% 20%,#bcd0ff 0,transparent 70%),radial-
 .ph h1{font-size:clamp(36px,5vw,60px)}
 .pr2{display:flex;gap:12px;align-items:baseline;font-size:30px;font-weight:700;margin:14px 0}.pr2 s{font-size:20px}
 .lead{color:var(--mut);max-width:28em}
-.inc{list-style:none;padding:0;display:grid;gap:10px;margin:20px 0 26px}.inc li::before{content:"\2713";margin-right:10px;color:#0071e3;font-weight:700}
+.inc{list-style:none;padding:0;display:grid;gap:10px;margin:20px 0 26px}.inc li{position:relative;padding-left:26px}.inc li::before{content:"\2713";position:absolute;left:0;color:#0071e3;font-weight:700}
 .ship{font-size:14px;color:var(--mut);margin-top:14px;max-width:30em}
 .pt{background:var(--panel);border-radius:28px;padding:32px;box-shadow:0 1px 0 var(--line) inset,0 14px 36px rgba(20,30,60,.06)}
 .pt h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:10px}.pt p{font-size:17px;color:var(--mut)}
@@ -200,6 +219,7 @@ dialog::backdrop{background:rgba(20,22,30,.38);-webkit-backdrop-filter:blur(5px)
 <p>Vos clients approchent leur téléphone de la plaque. Votre page d’avis Google s’ouvre. Lien programmé à la commande, livré prêt à poser.</p>
 <div class="cta"><a class="btn w" href="#produits">Voir les produits</a><a class="btn g glass" href="#sites">Demander un devis</a></div></div>
 <div class="stage" aria-hidden="true"><i class="plq"></i><div class="ring"></div><div class="phone"><i><em>★★★★★</em>Laisser un avis</i></div></div></header>
+<ul class="plus"><li><b>Sans application</b>La page d’avis s’ouvre directement</li><li><b>NFC et QR code</b>Deux façons d’y accéder</li><li><b>Sans pile</b>Ni recharge, ni branchement</li><li><b>Livraison offerte</b>Dès 79 € d’achat</li></ul>
 <section class="show" id="produits"><h2>Trois façons de recevoir plus d’avis.</h2>
 <div class="track" id="track" tabindex="0" aria-label="Produits"></div>
 <div class="ctl"><button class="arr glass" id="prev" aria-label="Précédent">‹</button><div class="glass" id="dots"></div><button class="arr glass" id="next" aria-label="Suivant">›</button></div></section>
@@ -209,8 +229,22 @@ dialog::backdrop{background:rgba(20,22,30,.38);-webkit-backdrop-filter:blur(5px)
 <div class="fold" style="--d:0.22s"><b>2</b><h3>Votre page d’avis s’ouvre</h3><p>Directement sur les étoiles de votre fiche Google. Sans application, sans compte.</p></div>
 <div class="fold" style="--d:0.44s"><b>3</b><h3>Il laisse son avis</h3><p>Une note, quelques mots, avant même d’avoir quitté les lieux. Pas de NFC ? Le QR code mène au même endroit.</p></div></div></section>
 
-<section class="web fold" id="sites"><h2>Un site internet qui vous ressemble.</h2><p>Une vitrine sur mesure pour votre commerce, pensée pour le téléphone de vos clients.</p><div class="from">À partir de 49 € <s>79 €</s></div><div><button class="btn w" data-msg="Aperçu statique : la demande de devis est active sur le site en ligne.">Demander un devis</button><p class="note"></p></div></section>
-<footer class="foot"><div class="brand"><i class="logo tile" role="img" aria-label="Logo VYNKONFC"></i><span class="wm">VYNKONFC</span></div><h2>Un geste. Un avis.</h2><p>Prix TTC, TVA non applicable, art. 293 B du CGI. Livraison 4,90 €, offerte dès 79 € d’achat.</p></footer></main>
+<section class="ord" id="commande"><h2 class="fold">De votre commande à la livraison.</h2><ol>
+<li class="fold"><h3>Vous commandez</h3><p>Une plaque seule, ou un pack avec votre site web.</p></li>
+<li class="fold" style="--d:.08s"><h3>Vous validez la maquette</h3><p>Nous vous l’envoyons par <span style="white-space:nowrap">e-mail</span>. Rien n’est fabriqué sans votre accord.</p></li>
+<li class="fold" style="--d:.16s"><h3>Nous fabriquons</h3><p>Votre plaque est programmée avec votre lien, puis testée avant l’envoi.</p></li>
+<li class="fold" style="--d:.24s"><h3>Vous la posez</h3><p>Elle arrive par envoi suivi, prête à l’emploi.</p></li></ol></section>
+<section class="web fold" id="sites"><div><h2>Un site internet qui vous ressemble.</h2><p>Une vitrine sur mesure pour votre commerce, pensée pour le téléphone de vos clients.</p><ul class="inc"><li>Créé pour votre commerce</li><li>Adapté au téléphone</li><li>Aussi compris dans les packs Starter et Premium</li></ul><div class="from">À partir de 49 € <s>79 €</s></div><div><button class="btn w" data-msg="Aperçu statique : la demande de devis est active sur le site en ligne.">Demander un devis</button><p class="note"></p></div></div>
+<div class="mock" aria-hidden="true"><i></i><div><b>Votre commerce,<br>en ligne.</b><span>Nous appeler</span></div><ul><li>Horaires</li><li>Services</li><li>Itinéraire</li></ul></div></section>
+<section class="faq" id="questions"><div class="fold"><h2>Vos questions, nos réponses.</h2><p>Une plaque seule ou un pack avec votre site : choisissez ce qui convient à votre commerce.</p><a class="btn w" href="#produits">Voir les produits</a></div><div>
+<details open><summary>Le client doit-il installer une application ?</summary><p>Non. Il approche son téléphone de la plaque et votre page d’avis Google s’ouvre.</p></details>
+<details><summary>Et si son téléphone ne lit pas le NFC ?</summary><p>Il scanne le QR code imprimé sur la plaque, qui mène à la même page.</p></details>
+<details><summary>Faut-il recharger la plaque ?</summary><p>Non. Elle n’a ni pile ni branchement : c’est le téléphone du client qui alimente la puce.</p></details>
+<details><summary>Est-ce conforme aux règles de Google ?</summary><p>La plaque mène tous vos clients à la même page d’avis, sans tri. De votre côté, n’offrez rien en échange d’un avis.</p></details>
+<details><summary>Combien coûte la livraison, et quel est le délai ?</summary><p>La livraison coûte 4,90 € et elle est offerte dès 79 € d’achat. Le délai vous est indiqué par e-mail et l’envoi est suivi.</p></details></div></section>
+<footer class="foot"><div><div class="brand"><i class="logo tile" role="img" aria-label="Logo VYNKONFC"></i><span class="wm">VYNKONFC</span></div><p>Prix TTC, TVA non applicable, art. 293 B du CGI. Livraison 4,90 €, offerte dès 79 € d’achat.</p></div>
+<div><h3>Produits</h3><a href="#produit-plaque">Plaque NFC</a><a href="#produit-starter">Pack Starter</a><a href="#produit-premium">Premium Pack</a><a href="#sites">Sites internet</a></div>
+<div><h3>Aide</h3><a href="#etapes">Comment ça marche</a><a href="#commande">Votre commande</a><a href="#questions">Questions</a></div></footer></main>
 <main id="prod" hidden></main>
 <dialog id="cart" aria-label="Panier"><header class="ch"><h2>Panier</h2><button class="ic" data-close aria-label="Fermer">×</button></header><div class="cbody" id="cb"></div><div class="cfoot" id="cf" hidden></div></dialog>
 <dialog id="acct" aria-label="Compte"></dialog>
