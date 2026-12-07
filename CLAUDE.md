@@ -33,6 +33,7 @@ Tout le site tient dans `index.html` (HTML, CSS, JavaScript et images en base64)
 ## Design
 
 - Thème clair, effet verre (`.glass`), formes très arrondies, accent bleu `#0071e3`. Réutiliser les variables de `:root`.
+- Fond pastel fixe commun à tout le site (`body::before`) : garder les sections transparentes ou en blanc translucide.
 - Police Syncopate réservée au nom de marque (`.wm`).
 - Vérifier chaque changement visuel sur mobile et ordinateur, et respecter `prefers-reduced-motion`.
 
