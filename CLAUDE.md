@@ -30,6 +30,8 @@ Tout le site tient dans `index.html` (HTML, CSS, JavaScript et images en base64)
 - **TVA** (non applicable, art. 293 B du CGI) : constante `TVA`, et textes du pied de page, de `page()`, de `PRIX()` et de `draw()`.
 - **Prix des sites web** (à partir de 49 €) : écrit directement dans la section `#sites`.
 
+- **Assistant Vynko** : bouton et fenêtre dans `index.html`, IA dans `api/vynko.js` (variable `ANTHROPIC_API_KEY` sur Vercel). Les prix et informations sont répétés dans `SYSTEM` et dans le tableau `VK` (réponses de secours).
+
 ## Design
 
 - Thème clair, effet verre (`.glass`), formes très arrondies, accent bleu `#0071e3`. Réutiliser les variables de `:root`.

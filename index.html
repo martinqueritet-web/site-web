@@ -18,6 +18,8 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(28px + env(safe-area-inset-t
 body{background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 /* fond pastel fixe, commun à tout le site */
 body::before{content:"";position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:radial-gradient(60% 50% at 20% 20%,#bcd0ff 0,transparent 70%),radial-gradient(55% 55% at 85% 30%,#e3caff 0,transparent 70%),radial-gradient(60% 60% at 60% 95%,#b6f0e1 0,transparent 70%),var(--bg)}
+@media (prefers-reduced-motion:no-preference){body::before{animation:fond 16s ease-in-out infinite alternate;will-change:transform}}
+@keyframes fond{0%{transform:translate3d(-8%,-5%,0) scale(1.25)}35%{transform:translate3d(7%,-2%,0) scale(1.4)}70%{transform:translate3d(3%,7%,0) scale(1.28)}100%{transform:translate3d(-6%,4%,0) scale(1.38)}}
 a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid #3b82f6;outline-offset:3px}
 h1,h2,h3{letter-spacing:-.035em;line-height:1.04;font-weight:700}
@@ -214,6 +216,16 @@ dialog::backdrop{background:rgba(20,22,30,.38);-webkit-backdrop-filter:blur(5px)
 .bk{position:absolute;inset:0;border-radius:9%;transform:translateZ(-7.5px) rotateY(180deg);backface-visibility:hidden;background:radial-gradient(70% 70% at 30% 20%,#2b3350,#14161c);display:grid;place-content:center;justify-items:center;gap:14px;color:#f1f3f8}.bk .logo{width:150px;height:150px}.bk .wm{font-size:12px}
 .pg{position:absolute;top:74px;left:50%;width:140px;height:3px;margin-left:-70px;border-radius:2px;background:rgba(20,22,28,.15);overflow:hidden}.pg b{display:block;height:100%;width:0;background:var(--ink)}
 @media (prefers-reduced-motion:reduce){.pg{display:none}.film{height:auto}.stick{position:static;height:auto;padding:40px 24px;display:block}.scene{align-items:center;margin:0 0 24px}.co{position:static;opacity:1;width:auto;margin:16px 0;transform:none}.co::before,.co::after{display:none}}
+/* assistant Vynko */
+.vkb{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;box-shadow:0 12px 30px rgba(0,113,227,.35);background:#0071e3;color:#fff}
+#vynko{margin:auto 16px 16px auto;width:min(400px,calc(100% - 32px));height:min(600px,calc(100dvh - 32px));border-radius:28px;box-shadow:0 30px 70px rgba(20,30,60,.3)}
+#vynko[open]{display:flex;flex-direction:column;animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+.vkh{display:flex;justify-content:space-between;align-items:center;padding:14px 14px 10px 20px;border-bottom:1px solid var(--line)}.vkh h2{font-size:19px}.vkh span{display:block;font-size:13px;color:var(--mut)}
+.vkl{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+.vkm{max-width:85%;padding:10px 14px;border-radius:18px;background:#eef0f5;white-space:pre-line;font-size:15px;align-self:flex-start}.vkm.me{align-self:flex-end;background:#0071e3;color:#fff}
+.vks{display:flex;gap:6px;overflow-x:auto;padding:0 16px 8px;flex:none}.vks button{flex:none;border:1px solid var(--line);background:transparent;border-radius:99px;padding:7px 12px;font:inherit;font-size:13px;color:inherit;cursor:pointer}
+.vkf{display:flex;gap:8px;padding:0 16px 8px}.vkf input{flex:1;min-width:0;border:1px solid var(--line);border-radius:99px;padding:11px 16px;font:inherit;font-size:16px}.vkf .btn{padding:10px 18px;background:#0071e3;color:#fff}
+.vkn{font-size:11px;color:var(--mut);text-align:center;padding:0 16px 10px}
 </style></head><body>
 <nav class="glass" aria-label="Navigation"><a class="nb" href="#"><i class="logo tile sm" role="img" aria-label="Logo VYNKONFC"></i><span class="wm">VYNKONFC</span></a><a class="l" href="#produits">Produits</a><a class="l" href="#etapes">Comment ça marche</a><a class="l" href="#sites">Sites internet</a><button class="ic" id="acc" aria-label="Compte"></button><button class="ic" id="cartb" aria-label="Panier"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="bd" id="bd" hidden>0</span></button><a class="go" href="#produits">Commander</a></nav>
 <main id="home"><header class="hero"><div class="ht"><div class="brand"><i class="logo tile" role="img" aria-label="Logo VYNKONFC"></i><span class="wm">VYNKONFC</span></div><h1>Un geste.<br>Un avis.</h1>
@@ -248,6 +260,11 @@ dialog::backdrop{background:rgba(20,22,30,.38);-webkit-backdrop-filter:blur(5px)
 <div><h3>Aide</h3><a href="#etapes">Comment ça marche</a><a href="#commande">Votre commande</a><a href="#questions">Questions</a></div></footer></main>
 <main id="prod" hidden></main>
 <dialog id="cart" aria-label="Panier"><header class="ch"><h2>Panier</h2><button class="ic" data-close aria-label="Fermer">×</button></header><div class="cbody" id="cb"></div><div class="cfoot" id="cf" hidden></div></dialog>
+<button class="btn vkb" id="vkb" aria-haspopup="dialog">Parler à Vynko</button>
+<dialog id="vynko" aria-label="Discussion avec Vynko"><header class="vkh"><div><h2>Vynko</h2><span>Assistant virtuel VYNKONFC</span></div><button class="ic" data-close aria-label="Fermer">×</button></header>
+<div class="vkl" id="vkl" aria-live="polite"></div><div class="vks" id="vks"></div>
+<form class="vkf" id="vkf"><input id="vki" aria-label="Votre question" placeholder="Votre question…" maxlength="500" autocomplete="off"><button class="btn">Envoyer</button></form>
+<p class="vkn">Réponses automatiques, vérifiez les points importants. N’indiquez pas d’informations personnelles.</p></dialog>
 <dialog id="acct" aria-label="Compte"></dialog>
 <script>
 const PROC=["Comment ça se passe","Vous commandez, puis nous vous envoyons la maquette par e-mail. Après votre validation, nous fabriquons, programmons et testons avant l’envoi suivi. Le délai vous est indiqué par e-mail."];
@@ -353,4 +370,32 @@ renderAcct();draw();
 loadFb().then(f=>f.au.onAuthStateChanged(f.auth,u=>{user=u;renderAcct();if(u)pull()})).catch(()=>{});
 ["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
 addEventListener("hashchange",()=>{route();fold()});route();fold();
+/* assistant Vynko : IA via /api/vynko, réponses préparées si elle est indisponible */
+const vkD=document.getElementById("vynko"),vkl=document.getElementById("vkl"),vki=document.getElementById("vki"),vkH=[];let vkBusy=false;
+const prix=id=>byId(id).p+" €",LIV="La livraison coûte 4,90 €, et elle est offerte dès 79 € d’achat.";
+const VK=[
+[/bonjour|salut|bonsoir|coucou|hello/,()=>"Bonjour, ravi de vous accueillir ! Je peux vous parler des plaques, des packs, des sites internet ou de la livraison."],
+[/merci|au revoir|bonne (journee|soiree)/,()=>"Avec grand plaisir ! Belle continuation à vous et à votre commerce."],
+[/prix|tarif|cout|coute|combien|cher/,q=>/livr|port|envoi/.test(q)?LIV:/site|vitrine/.test(q)?"Un site internet démarre à 49 € (au lieu de 79 €). Il est aussi compris dans les packs Starter et Premium.":"La plaque est à "+prix("plaque")+", le Pack Starter à "+prix("starter")+" et le Premium Pack à "+prix("premium")+". Un site seul démarre à 49 €. "+LIV],
+[/starter/,()=>"Le Pack Starter coûte "+prix("starter")+" : 2 plaques NFC et 1 site web modifiable pendant 1 mois, hébergé à vie."],
+[/premium/,()=>"Le Premium Pack coûte "+prix("premium")+" : 5 plaques NFC et votre site web, modifiable pendant 3 mois et hébergé à vie."],
+[/pack|difference|choisir|conseil|offre/,()=>"Pour essayer, la plaque seule ("+prix("plaque")+") suffit. Avec un site, le Starter ("+prix("starter")+") donne 2 plaques et 1 mois de modifications ; le Premium ("+prix("premium")+") donne 5 plaques et 3 mois."],
+[/site|vitrine|internet|heberg/,()=>"Nous créons une vitrine sur mesure, pensée pour le téléphone, à partir de 49 €. Dans les packs Starter et Premium, le site est hébergé à vie."],
+[/devis|contact|telephone de|appeler|mail|joindre|humain/,()=>"La demande de devis n’est pas encore active et aucun contact n’est affiché pour le moment. Désolé pour ça !"],
+[/livr|delai|envoi|expedi|recevoir (la|ma)|quand/,()=>LIV+" Le délai vous est indiqué par e-mail et l’envoi est suivi."],
+[/paie|payer|carte bancaire|paypal/,()=>"Le paiement en ligne n’est pas encore branché sur le site."],
+[/command|achet|maquette|etapes/,()=>"Vous commandez, nous vous envoyons la maquette par e-mail, vous la validez, puis nous fabriquons, programmons et testons la plaque avant l’envoi."],
+[/appli|install/,()=>"Aucune application à installer : le client approche son téléphone et votre page d’avis s’ouvre."],
+[/qr|iphone|android|compatib|sans nfc/,()=>"Si le téléphone ne lit pas le NFC, le client scanne le QR code imprimé sur la plaque : il arrive sur la même page."],
+[/pile|batterie|recharg|branch|electri/,()=>"Pas de pile ni de branchement : c’est le téléphone du client qui alimente la puce."],
+[/regle|legal|autoris|conforme|cadeau|recompense/,()=>"La plaque mène tous vos clients à la même page d’avis, sans tri. N’offrez simplement rien en échange d’un avis."],
+[/plaque|nfc|avis|google|marche|fonctionne/,()=>"Le client approche son téléphone de la plaque et votre page d’avis Google s’ouvre directement sur les étoiles. La plaque coûte "+prix("plaque")+"."]];
+const vkLocal=t=>{const q=t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");const r=VK.find((x,i)=>i>1&&x[0].test(q))||VK.find(x=>x[0].test(q));return r?r[1](q):"Je n’ai pas cette information. Je peux vous renseigner sur les plaques, les packs, les sites internet, la commande ou la livraison."};
+const vkAdd=(t,me)=>{const d=document.createElement("div");d.className="vkm"+(me?" me":"");d.textContent=t;vkl.append(d);vkl.scrollTop=vkl.scrollHeight;return d};
+async function vkAsk(t){t=t.trim();if(!t||vkBusy)return;vkBusy=true;vkAdd(t,1);vkH.push({role:"user",content:t});vki.value="";const w=vkAdd("Vynko écrit…");let a="";
+try{const c=new AbortController(),m=setTimeout(()=>c.abort(),20000);const r=await fetch("/api/vynko",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:vkH.slice(-9)}),signal:c.signal});clearTimeout(m);if(r.ok)a=(await r.json()).reply||""}catch(e){}
+a=a||vkLocal(t);w.textContent=a;vkH.push({role:"assistant",content:a});vkl.scrollTop=vkl.scrollHeight;vkBusy=false}
+document.getElementById("vks").append(...["Comment marche la plaque ?","Quels sont les prix ?","Quel pack choisir ?","Je veux un site","La livraison ?"].map(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>vkAsk(t);return b}));
+document.getElementById("vkf").onsubmit=e=>{e.preventDefault();vkAsk(vki.value)};
+document.getElementById("vkb").onclick=()=>{if(!vkl.children.length)vkAdd("Bonjour, moi c’est Vynko ! Une question sur nos plaques ou nos sites ? Je suis là pour vous aider.");vkD.showModal()};
 </script></body></html>
