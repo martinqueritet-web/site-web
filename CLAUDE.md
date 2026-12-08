@@ -30,7 +30,7 @@ Tout le site tient dans `index.html` (HTML, CSS, JavaScript et images en base64)
 - **TVA** (non applicable, art. 293 B du CGI) : constante `TVA`, et textes du pied de page, de `page()`, de `PRIX()` et de `draw()`.
 - **Prix des sites web** (à partir de 49 €) : écrit directement dans la section `#sites`.
 
-- **Assistant Vynko** : bouton et fenêtre dans `index.html`, IA dans `api/vynko.js` (variable `ANTHROPIC_API_KEY` sur Vercel). Les prix et informations sont répétés dans `SYSTEM` et dans le tableau `VK` (réponses de secours).
+- **Assistant Vynko** : bouton et fenêtre dans `index.html`, IA dans `api/vynko.js` (variable `ANTHROPIC_API_KEY` sur Vercel). Les prix et informations sont répétés dans `SYSTEM`, `FICHE` et `VK` (réponses de secours). Mode test Gemini : taper `/cle VOTRE_CLE` dans Vynko enregistre la clé dans le `localStorage` du navigateur (`vk-gemini`) ; `/cle` seul l'efface. Ne jamais écrire de clé dans le code. Les consignes `VKSYS` sont copiées depuis `SYSTEM`.
 
 ## Design
 
