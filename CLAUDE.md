@@ -42,7 +42,7 @@ Tout le site tient dans `index.html` (HTML, CSS, JavaScript et images en base64)
 ## Pas encore terminé
 
 - Paiement en ligne non branché : une commande est enregistrée « en attente de paiement », et seulement si le client est connecté, alors que le texte du compte dit que la connexion est facultative.
-- Le bouton « Demander un devis » affiche seulement un message d'aperçu.
+- Devis : fenêtre `#devis` (besoin, nom, commerce, adresse avec suggestions adresse.data.gouv.fr et carte Google Maps, e-mail ou téléphone). Envoi vers `api/devis.js` : e-mail via Resend si `RESEND_API_KEY` et `DEVIS_TO` sont définies sur Vercel (`DEVIS_FROM` facultatif), sinon la demande est seulement écrite dans les journaux Vercel. E-mail pas encore configuré.
 - Le panier ne demande ni le lien d'avis Google ni l'adresse de livraison, pourtant nécessaires pour traiter une commande.
 - Aucun moyen de contact sur le site.
 - Mentions légales et CGV absentes.

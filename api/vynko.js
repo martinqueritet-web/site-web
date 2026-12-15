@@ -18,7 +18,7 @@ COMMANDE
 Le client commande, reçoit une maquette par e-mail, la valide, puis la plaque est fabriquée, programmée, testée et envoyée avec suivi. Rien n'est fabriqué sans son accord. Le délai est indiqué par e-mail. La connexion Google sert à retrouver panier et commandes.
 
 ÉTAT ACTUEL DU SITE (à dire honnêtement)
-Le paiement en ligne n'est pas encore branché. La demande de devis n'est pas encore active. Aucun moyen de contact n'est affiché. Mentions légales et conditions de vente ne sont pas encore publiées. Le panier ne demande pas encore le lien d'avis ni l'adresse de livraison.
+Le paiement en ligne n'est pas encore branché. La demande de devis se fait avec le bouton « Demander un devis » (gratuit, réponse par e-mail ou téléphone). Aucun moyen de contact n'est affiché. Mentions légales et conditions de vente ne sont pas encore publiées. Le panier ne demande pas encore le lien d'avis ni l'adresse de livraison.
 
 FONCTIONNEMENT DE LA PLAQUE
 Le client approche son téléphone à quelques centimètres : la page d'avis Google s'ouvre, sans application. La plaque n'a ni pile ni branchement, le téléphone alimente la puce. Sinon, il scanne le QR code avec son appareil photo.
